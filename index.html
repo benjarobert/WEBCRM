@@ -268,7 +268,7 @@
     background:radial-gradient(circle,var(--verde-soft),transparent 62%);
     pointer-events:none;
   }
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;position:relative}
   .hero h1{font-size:clamp(40px,5.6vw,68px);margin:22px 0 22px}
   .lede{color:var(--text-2);font-size:17.5px;max-width:540px;margin:0 0 32px;line-height:1.65}
   .lede strong{color:var(--text);font-weight:600}
@@ -315,6 +315,16 @@
   .pill.ok{background:var(--ok-bg);color:var(--ok-fg)}
   .pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
   .pill.hot{background:var(--hot-bg);color:var(--hot-fg)}
+
+  /* ─── Capturas del CRM ─── */
+  .cap{display:block;width:100%;height:auto;border-radius:8px}
+  .cap-embudo{aspect-ratio:841/420;object-fit:cover;object-position:top left}
+  .cap-inventario{aspect-ratio:841/345;object-fit:cover;object-position:top}
+  .cap-vidriera{aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:0}
+  .pantallas{display:flex;flex-direction:column;gap:40px;max-width:920px;margin:0 auto}
+  .pantalla{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+  .pantalla figcaption{color:var(--muted);font-size:14px;padding:14px 8px 4px}
+  .pantalla figcaption b{color:var(--text)}
 
   /* ─── Secciones ─── */
   section.padded{padding:96px 0}
@@ -573,7 +583,7 @@
     .nav-actions .btn-ghost{display:none}
     .hero-grid,.split,.flow,.demo{grid-template-columns:1fr;gap:48px}
     .aside{position:static}
-    .hero-visual{max-width:440px;margin:0 auto}
+    .hero-visual{max-width:640px;margin:0 auto}
     .bento{grid-template-columns:repeat(2,1fr)}
     .card.w3,.card.w2{grid-column:span 1}
     .plans{grid-template-columns:1fr;max-width:420px;margin-inline:auto}
@@ -656,39 +666,13 @@
     </div>
 
     <div class="hero-visual">
-      <div class="mock" aria-hidden="true">
+      <div class="mock">
         <div class="mock-bar">
           <i></i><i></i><i></i>
-          <span class="mock-url">autocrm.app/leads</span>
+          <span class="mock-url">AutoCRM · Embudo de ventas</span>
         </div>
-        <div class="kpis">
-          <div class="kpi"><div class="l">Leads hoy</div><div class="v">12</div><div class="d">↑ 3 vs ayer</div></div>
-          <div class="kpi"><div class="l">En stock</div><div class="v">34</div><div class="d">6 reservados</div></div>
-          <div class="kpi"><div class="l">Cierres</div><div class="v">04</div><div class="d">este mes</div></div>
-        </div>
-        <div class="rows">
-          <div class="row">
-            <div class="who">
-              <span class="av" style="background:#E07A7A">MG</span>
-              <div><div>Martín G.</div><small>Golf GTI 2022 · Instagram</small></div>
-            </div>
-            <span class="pill hot">Caliente</span>
-          </div>
-          <div class="row">
-            <div class="who">
-              <span class="av" style="background:#6FBF9A">LR</span>
-              <div><div>Lucía R.</div><small>Cronos 2024 · WhatsApp</small></div>
-            </div>
-            <span class="pill ok">Nuevo</span>
-          </div>
-          <div class="row">
-            <div class="who">
-              <span class="av" style="background:#E6B45F">JC</span>
-              <div><div>Juan C.</div><small>Kangoo 2019 · Presencial</small></div>
-            </div>
-            <span class="pill warn">Negociando</span>
-          </div>
-        </div>
+        <img class="cap cap-embudo" src="img/embudo.jpg" width="841" height="526"
+             alt="Embudo de ventas de AutoCRM, con los leads repartidos por etapa">
       </div>
     </div>
   </div>
@@ -763,6 +747,29 @@
   </div>
 </section>
 
+<!-- ══════════ PANTALLAS ══════════ -->
+<section id="pantallas" class="padded">
+  <div class="container">
+    <div class="head center reveal">
+      <span class="eyebrow">Así se ve</span>
+      <h2 class="display">El sistema de verdad, <em>no un dibujo</em>.</h2>
+      <p>Capturas de AutoCRM con datos de ejemplo.</p>
+    </div>
+    <div class="pantallas">
+      <figure class="pantalla reveal">
+        <img class="cap cap-inventario" src="img/inventario.jpg" width="841" height="526" loading="lazy"
+             alt="Inventario de AutoCRM con fotos, kilometraje, precio y estado de cada auto">
+        <figcaption><b>Inventario.</b> Cada auto con su foto, su precio y su estado.</figcaption>
+      </figure>
+      <figure class="pantalla reveal">
+        <img class="cap" src="img/dashboard.jpg" width="841" height="526" loading="lazy"
+             alt="Dashboard de AutoCRM con los leads del día, la semana y el mes, y gráficos">
+        <figcaption><b>Dashboard.</b> Cómo viene el mes, sin sentarse a contar.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ VIDRIERA ══════════ -->
 <section id="vidriera" class="padded">
   <div class="container split">
@@ -781,17 +788,10 @@
     </div>
 
     <div class="reveal">
-      <div class="phone" aria-hidden="true">
+      <div class="phone">
         <div class="phone-screen">
-          <div class="phone-photo">
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 17h14M6 17V9l2-4h8l2 4v8"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>
-          </div>
-          <div class="phone-body">
-            <h3>Fiat Cronos</h3>
-            <div class="sub">2024 · 5.000 km · Nafta</div>
-            <div class="phone-price">ARS 18.500.000</div>
-            <div class="phone-btn">Contactar por WhatsApp</div>
-          </div>
+          <img class="cap cap-vidriera" src="img/vidriera.jpg" width="390" height="760" loading="lazy"
+               alt="Vidriera de un auto vista desde el celular, con foto, precio y ficha técnica">
         </div>
       </div>
       <div class="qr-note">
