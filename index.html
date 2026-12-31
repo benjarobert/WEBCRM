@@ -42,21 +42,7 @@
       "name": "Prueba",
       "price": "0",
       "priceCurrency": "ARS",
-      "description": "14 días gratis, hasta 10 autos, 1 usuario"
-    },
-    {
-      "@type": "Offer",
-      "name": "Concesionaria",
-      "price": "0",
-      "priceCurrency": "ARS",
-      "description": "Stock ilimitado, hasta 5 usuarios, vidriera pública con QR"
-    },
-    {
-      "@type": "Offer",
-      "name": "Multi-sucursal",
-      "price": "0",
-      "priceCurrency": "ARS",
-      "description": "Sucursales ilimitadas, usuarios ilimitados, soporte prioritario"
+      "description": "14 días gratis para probar el sistema"
     }
   ],
   "featureList": [
@@ -423,7 +409,7 @@
   .aside small{color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
 
   /* ─── Pricing ─── */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start;max-width:780px;margin:0 auto}
   .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px}
   .plan.feat{border-color:var(--verde-line);background:linear-gradient(160deg,var(--tinte),var(--surface) 55%);position:relative}
   .plan-badge{
@@ -963,7 +949,6 @@
           <li>Inventario con fotos y filtros</li>
           <li>Embudo de leads de 6 etapas</li>
           <li>Vidriera pública con QR</li>
-          <li>Hasta 2 usuarios</li>
         </ul>
         <a class="btn btn-ghost" href="#demo">Empezar prueba</a>
       </article>
@@ -974,7 +959,7 @@
         <div class="price">A convenir <small>/ mes</small></div>
         <p class="desc">Precio de acceso anticipado, congelado mientras seas cliente.</p>
         <ul>
-          <li>Todo lo de Prueba, sin límite</li>
+          <li>Todo lo de Prueba</li>
           <li>Usuarios ilimitados</li>
           <li>Roles admin, gerente y vendedor</li>
           <li>Costo y margen por unidad</li>
@@ -982,19 +967,6 @@
           <li>Soporte directo con el equipo</li>
         </ul>
         <a class="btn btn-primary" href="#demo">Hablemos</a>
-      </article>
-
-      <article class="plan reveal">
-        <h3>Multi-sucursal</h3>
-        <div class="price">A convenir</div>
-        <p class="desc">Para grupos con más de un local.</p>
-        <ul>
-          <li>Todo lo de Concesionaria</li>
-          <li>Stock separado por sucursal</li>
-          <li>Reportes consolidados</li>
-          <li class="off">Integración con Meta · en camino</li>
-        </ul>
-        <a class="btn btn-ghost" href="#demo">Consultar</a>
       </article>
     </div>
   </div>
@@ -1062,7 +1034,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3l8 4v5c0 4.4-3.4 8.3-8 9-4.6-.7-8-4.6-8-9V7l8-4z"/><path d="M9.5 12.5l1.8 1.8 3.4-3.6"/></svg>
         </span>
         <h3>Respaldados y cifrados</h3>
-        <p>La información viaja cifrada y se guarda en infraestructura profesional con copias de seguridad automáticas. No vive en la computadora del local.</p>
+        <p>La información viaja cifrada y se guarda en infraestructura profesional. No vive en la computadora del local.</p>
       </div>
     </div>
   </div>
@@ -1195,8 +1167,8 @@
         <div class="foot-col">
           <h3>Legal</h3>
           <!-- TODO: escribir estas dos páginas antes de publicar -->
-          <a href="#">Términos de servicio</a>
-          <a href="#">Política de privacidad</a>
+          <a href="terminos.html">Términos de servicio</a>
+          <a href="privacidad.html">Política de privacidad</a>
         </div>
       </div>
     </div>
