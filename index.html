@@ -439,7 +439,12 @@
   .plan li.off::before{background:#3E3A33}
 
   /* ─── FAQ ─── */
-  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px;position:relative}
+  /* Una sola línea para todas las preguntas: se desliza hasta la que está abierta */
+  .faq-linea{position:absolute;left:0;top:0;width:0;height:2px;border-radius:2px;background:var(--gold);opacity:0;pointer-events:none}
+  .faq-linea.visible{opacity:1}
+  .faq-linea.desliza{transition:transform .38s cubic-bezier(.3,1.2,.4,1),width .38s cubic-bezier(.3,1.2,.4,1),opacity .2s}
+  @media (prefers-reduced-motion: reduce){.faq-linea.desliza{transition:none}}
   .faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .faq summary{
     padding:18px 22px;cursor:pointer;font-weight:600;font-size:15px;
@@ -1211,6 +1216,44 @@
    ════════════════════════════════════════════════════════════════ */
 // Número de WhatsApp que recibe las demos. Formato internacional SIN + ni espacios.
 const WHATSAPP = "5493572593939";
+
+/* ─── Preguntas: una abierta a la vez y el subrayado que la sigue ─── */
+(function () {
+  const lista = document.querySelector(".faq");
+  if (!lista) return;
+  const preguntas = lista.querySelectorAll("details");
+  const linea = document.createElement("span");
+  linea.className = "faq-linea";
+  linea.setAttribute("aria-hidden", "true");
+  lista.appendChild(linea);
+
+  function ubicar() {
+    const titulo = lista.querySelector("details[open] summary");
+    if (!titulo) {
+      linea.classList.remove("visible", "desliza");
+      return;
+    }
+    const texto = document.createRange();
+    texto.selectNodeContents(titulo);
+    const r = texto.getBoundingClientRect();
+    const base = lista.getBoundingClientRect();
+    linea.style.width = r.width + "px";
+    linea.style.transform = "translate(" + (r.left - base.left) + "px," + (r.bottom - base.top + 3) + "px)";
+    linea.classList.add("visible");
+    // La primera vez aparece en su lugar; desde ahí en adelante se desliza.
+    requestAnimationFrame(() => {
+      if (lista.querySelector("details[open]")) linea.classList.add("desliza");
+    });
+  }
+
+  preguntas.forEach((pregunta) => {
+    pregunta.addEventListener("toggle", () => {
+      if (pregunta.open) preguntas.forEach((otra) => { if (otra !== pregunta) otra.open = false; });
+      ubicar();
+    });
+  });
+  new ResizeObserver(ubicar).observe(lista);
+})();
 
 /* ─── Año dinámico en el footer ─── */
 document.getElementById("anio").textContent = new Date().getFullYear();
