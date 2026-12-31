@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://benjarobert.github.io/WEBCRM/" />
 
 <!-- Favicon: SVG inline, no necesita archivo aparte -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231D2020'/><text x='50' y='72' font-size='62' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23FFFFFF'>A</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FFFFFF'/><text x='50' y='72' font-size='62' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%231D2020'>A</text></svg>" />
 
 <!-- Open Graph: preview al compartir por WhatsApp / LinkedIn -->
 <meta property="og:type" content="website" />
@@ -170,30 +170,31 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,600i&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap"></noscript>
 
 <style>
-  /* Paleta «Vichy»: blanco y grises de base; el verde azulado, solo de acento */
+  /* Paleta «Vichy» sobre fondo oscuro: blanco y grises; el verde azulado, solo de acento */
   :root{
-    --bg:#FFFFFF;
-    --surface:#FFFFFF;
-    --surface-2:#F1F2F2;
-    --band:#F5F6F6;
-    --line:#DDE0E0;
-    --line-soft:#ECEEEE;
-    --gris:#BBBFBF;
+    --bg:#1D2020;
+    --surface:#252929;
+    --surface-2:#2F3434;
+    --band:#181B1B;
+    --line:#383E3E;
+    --line-soft:rgba(255,255,255,.08);
+    --gris:#535959;
     --gris-medio:#878787;
-    --text:#1D2020;
-    --text-2:#3F4444;
-    --muted:#646969;
+    --text:#FFFFFF;
+    --text-2:#ECEEEE;
+    --muted:#CDD0D0;
     --verde:#05AD98;          /* líneas, íconos y detalles */
-    --verde-texto:#047A6B;    /* el mismo, más oscuro, para que las letras se lean */
-    --verde-soft:rgba(5,173,152,.08);
-    --verde-line:rgba(5,173,152,.32);
-    --tinte:#F2F9F8;
-    --boton:#1D2020;
-    --boton-hover:#373C3C;
+    --verde-texto:#05AD98;    /* sobre oscuro se lee bien con el original */
+    --verde-soft:rgba(5,173,152,.12);
+    --verde-line:rgba(5,173,152,.36);
+    --tinte:#1F2C2A;
+    --boton:#FFFFFF;
+    --boton-hover:#DDE0E0;
+    --boton-texto:#1D2020;
 
-    --ok-bg:#E2F5F2;   --ok-fg:#047A6B;
-    --warn-bg:#FAF0DC; --warn-fg:#855700;
-    --hot-bg:#FBE6E4;  --hot-fg:#B8372A;
+    --ok-bg:#163B35;   --ok-fg:#5FD6C4;
+    --warn-bg:#3A2F17; --warn-fg:#F0C065;
+    --hot-bg:#3C2321;  --hot-fg:#FF8D80;
 
     --serif:"Fraunces", Georgia, "Times New Roman", serif;
     --sans:"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -224,7 +225,7 @@
   /* Salto de accesibilidad */
   .skip{
     position:absolute;left:-9999px;top:0;z-index:100;
-    background:var(--boton);color:#fff;padding:12px 20px;
+    background:var(--boton);color:var(--boton-texto);padding:12px 20px;
     border-radius:0 0 var(--r) 0;font-weight:600;
   }
   .skip:focus{left:0}
@@ -249,7 +250,7 @@
     white-space:nowrap;
   }
   .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--boton);color:#fff}
+  .btn-primary{background:var(--boton);color:var(--boton-texto)}
   .btn-primary:hover{background:var(--boton-hover)}
   .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
   .btn-ghost:hover{border-color:var(--verde);color:var(--verde-texto)}
@@ -258,13 +259,13 @@
   /* ─── Nav ─── */
   header.nav{
     position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.9);backdrop-filter:blur(14px);
+    background:rgba(29,32,32,.9);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
   .logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:15.5px;letter-spacing:-.01em}
   .logo-mark{
-    width:32px;height:32px;border-radius:9px;background:var(--boton);color:#fff;
+    width:32px;height:32px;border-radius:9px;background:var(--boton);color:var(--boton-texto);
     display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;
   }
   .logo span b{color:var(--verde-texto);font-weight:700}
@@ -299,7 +300,7 @@
   /* ─── Mockup del CRM ─── */
   .mock{
     background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
-    box-shadow:0 40px 80px -36px rgba(29,32,32,.28);
+    box-shadow:0 40px 80px -32px rgba(0,0,0,.7);
     transform:rotate(-1deg);
   }
   .mock-bar{display:flex;align-items:center;gap:6px;padding-bottom:13px;margin-bottom:16px;border-bottom:1px solid var(--line)}
@@ -318,7 +319,7 @@
   .who{display:flex;align-items:center;gap:10px;min-width:0}
   .av{
     width:27px;height:27px;border-radius:50%;flex:none;display:grid;place-items:center;
-    font-family:var(--serif);font-size:11px;font-weight:700;color:var(--text);
+    font-family:var(--serif);font-size:11px;font-weight:700;color:var(--boton-texto);
   }
   .who small{display:block;color:var(--muted);font-size:10.5px;margin-top:1px}
   .pill{
@@ -375,11 +376,11 @@
   /* Mockup de celular con la vidriera */
   .phone{
     max-width:280px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
-    border-radius:26px;padding:11px;box-shadow:0 40px 80px -36px rgba(29,32,32,.28);
+    border-radius:26px;padding:11px;box-shadow:0 40px 80px -32px rgba(0,0,0,.7);
   }
   .phone-screen{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
   .phone-photo{
-    height:132px;background:linear-gradient(140deg,#E4E7E7,#F5F6F6);
+    height:132px;background:linear-gradient(140deg,#303535,#232727);
     display:grid;place-items:center;color:var(--gris);
   }
   .phone-body{padding:14px}
@@ -387,7 +388,7 @@
   .phone-body .sub{color:var(--muted);font-size:11px;margin-bottom:10px}
   .phone-price{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--verde-texto);margin-bottom:12px}
   .phone-btn{
-    background:var(--boton);color:#fff;border-radius:8px;padding:8px;
+    background:var(--boton);color:var(--boton-texto);border-radius:8px;padding:8px;
     text-align:center;font-size:11.5px;font-weight:700;
   }
   .qr-note{
@@ -426,7 +427,7 @@
   .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px}
   .plan.feat{border-color:var(--verde-line);background:linear-gradient(160deg,var(--tinte),var(--surface) 55%);position:relative}
   .plan-badge{
-    position:absolute;top:-11px;left:28px;background:var(--boton);color:#fff;
+    position:absolute;top:-11px;left:28px;background:var(--boton);color:var(--boton-texto);
     font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
     padding:4px 12px;border-radius:999px;font-weight:600;
   }
@@ -564,7 +565,7 @@
   .mobile-cta{
     display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;
     padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+    background:rgba(29,32,32,.95);backdrop-filter:blur(12px);
     border-top:1px solid var(--line);
   }
   .mobile-cta .btn{width:100%}
